@@ -790,7 +790,7 @@ function renderPresets() {
 // (loaded offline), reload anyway to get off the cached copy.
 
 const APP_FILES = ['./', 'styles.css', 'i18n.js', 'common.js', 'theme.js', 'script.js',
-    'decor/lights.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg', 'decor/flakes.svg'];
+    'decor/lights.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg'];
 let baseline;
 let nextCheck = nextFourAm(new Date());
 
@@ -902,7 +902,7 @@ if (treeTpl) for (const el of document.querySelectorAll('.d-tree')) el.append(tr
 // animation `fly` (150 s per loop, starting after 6 s). If he's already on his
 // way, another sleigh follows a little higher or lower (a copy that flies once,
 // `.d-santa.extra`), at most MAX_EXTRA at a time.
-const SANTA_DELAY = 6e3, SANTA_LOOP = 150e3, SANTA_SHOWN = 0.133, MAX_EXTRA = 4;
+const SANTA_DELAY = 6e3, SANTA_LOOP = 150e3, SANTA_SHOWN = 0.133, MAX_EXTRA = 15;
 function sendSanta() {
     if (document.documentElement.dataset.theme !== 'christmas') return;
     const santa = document.querySelector('.d-santa:not(.extra)');
@@ -924,3 +924,82 @@ document.getElementById('santa').addEventListener('click', sendSanta);
 addEventListener('keydown', (e) => {
     if ((e.key === 's' || e.key === 'S') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.('input, select, textarea')) sendSanta();
 });
+
+// Christmas theme: snow, after javalin.io's. Slowly spinning six-armed
+// crystals sway as they fall, drawn on one canvas behind everything at about
+// 30 frames a second. Nothing runs in other themes or with reduced motion.
+(function snowfall() {
+    const canvas = document.querySelector('.snowfall');
+    if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0, scale = 1, flakes = [];
+
+    function newFlake(y) {
+        const r = (3 + Math.random() * 5) * scale; // arm length
+        return {
+            x: Math.random() * width, y, r,
+            speed: (10 + r / scale * 5) * scale, sway: 0.4 + Math.random(), phase: Math.random() * 6.28,
+            angle: Math.random() * Math.PI / 3, spin: (Math.random() - 0.5) * 0.9,
+            alpha: 0.5 + Math.random() * 0.45,
+        };
+    }
+    function resize() {
+        const dpr = devicePixelRatio || 1;
+        width = innerWidth;
+        height = innerHeight;
+        scale = Math.max(1, height / 1080); // big wall screens get bigger flakes
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(80, width * height / 15000 / scale / scale));
+        flakes = Array.from({ length: count }, () => newFlake(Math.random() * height));
+    }
+    // Six arms; arms longer than ~4.5 px also get a pair of side branches.
+    function drawCrystal(f) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.angle);
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -f.r);
+            if (f.r > 4.5 * scale) {
+                const by = -f.r * 0.6, bl = f.r * 0.35;
+                ctx.moveTo(0, by);
+                ctx.lineTo(-bl * 0.8, by - bl * 0.6);
+                ctx.moveTo(0, by);
+                ctx.lineTo(bl * 0.8, by - bl * 0.6);
+            }
+        }
+        ctx.stroke();
+        ctx.restore();
+    }
+    function draw(t, dt) {
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = '#fff';
+        ctx.lineCap = 'round';
+        for (const f of flakes) {
+            f.y += f.speed * dt;
+            f.x += Math.sin(t * f.sway + f.phase) * 14 * scale * dt;
+            f.angle += f.spin * dt;
+            if (f.y - f.r > height) Object.assign(f, newFlake(-f.r));
+            ctx.globalAlpha = f.alpha;
+            ctx.lineWidth = (f.r > 4.5 * scale ? 1.3 : 1) * scale;
+            drawCrystal(f);
+        }
+    }
+
+    let last = 0, sized = false;
+    addEventListener('resize', () => { sized = false; });
+    function tick(now) {
+        requestAnimationFrame(tick);
+        if (now - last < 33) return;
+        const dt = last ? Math.min(now - last, 100) / 1000 : 0;
+        last = now;
+        if (document.documentElement.dataset.theme !== 'christmas') return;
+        if (!sized) { resize(); sized = true; }
+        draw(now / 1000, dt);
+    }
+    requestAnimationFrame(tick);
+})();

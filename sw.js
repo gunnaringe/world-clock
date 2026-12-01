@@ -16,12 +16,12 @@
 //
 // Bump CACHE only when changing what's precached or how.
 
-const CACHE = 'world-clock-v5';
+const CACHE = 'world-clock-v6';
 const PRECACHE = [
     './', 'settings.html', 'styles.css', 'theme.js', 'i18n.js', 'common.js', 'script.js', 'settings.js',
     'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
     'fonts/vt323-latin.woff2', 'fonts/vt323-latin-ext.woff2', 'fonts/dancing-script-bold-latin.woff2', 'fonts/dancing-script-bold-latin-ext.woff2',
-    'decor/lights.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg', 'decor/flakes.svg',
+    'decor/lights.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg',
 ];
 
 // "/index.html" -> "/", "/settings.html" -> "/settings".

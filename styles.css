@@ -274,7 +274,7 @@
 [data-theme="christmas"] body:not(.settings-page) .clock-name { font-size: 1.6rem; line-height: 1.15; }
 [data-theme="christmas"] body:not(.settings-page) .planner-head h2 { font-size: 1.55rem; }
 [data-theme="christmas"] body:not(.settings-page) .th-name { font-size: 1.3em; line-height: 1.1; }
-[data-theme="christmas"] .s-say text { font-family: "Dancing Script", var(--font); font-size: 15px; }
+[data-theme="christmas"] .s-say text { font-family: "Dancing Script", var(--font); font-size: 12px; }
 .decor > * { position: absolute; background: no-repeat center / contain; }
 
 /* A light string along the top edge; half the bulbs glow, then the others.
@@ -380,15 +380,15 @@
 @keyframes wiggle { 0%, 84%, 100% { rotate: 0deg; } 87% { rotate: -4deg; } 90% { rotate: 3deg; } 93% { rotate: -2deg; } }
 
 /* Santa flies over the planner every two and a half minutes, in a gentle
-   arc: about 20 seconds in view, galloping, waving, Rudolph's nose
-   blinking. Before his first pass (and with reduced motion) he waits
+   arc: about 20 seconds in view, five reindeer galloping, Santa waving,
+   Rudolph's nose blinking. Before his first pass (and with reduced motion) he waits
    off-screen to the left. */
 .d-santa {
-    --sh: 76px;
-    top: 300px;
+    --sh: 120px;
+    top: 280px;
     left: 0;
     height: var(--sh);
-    width: calc(var(--sh) * 290 / 70);
+    width: calc(var(--sh) * 216 / 90);
     translate: -105% 0;
     animation: fly 150s linear 6s infinite;
 }
@@ -411,29 +411,31 @@
     100% { translate: calc(100vw + 5%) 0; }
 }
 /* A faint warm halo so the sleigh and reindeer stand out on the dark sky. */
-.d-santa svg { filter: drop-shadow(0 0 1.5px rgba(255, 226, 160, 0.7)) drop-shadow(0 0 10px rgba(255, 190, 100, 0.25)); }
-.s-ride { animation: ride 1.6s ease-in-out infinite alternate; }
+.d-santa svg { filter: drop-shadow(0 0 1px rgba(255, 226, 160, 0.55)) drop-shadow(0 0 8px rgba(255, 190, 100, 0.2)); }
+.s-ride { transform-origin: 30px 30px; animation: ride 1.4s ease-in-out infinite alternate; }
 /* The reindeer gallop like javalin.io's (posed after Muybridge's deer photos
    and Google Santa Tracker's run cycle). Each leg is an upper and a lower
    segment: the foreleg's joint only folds backward, the hind leg's only
    forward. Key poses per stride (0 = straight down, positive = foot swung
    back), linear in between; the far legs run a little ahead of the near
    ones, so hooves land in gallop order, and the body bobs and pitches with
-   the stride. Rudolph runs slightly out of step with the other. */
+   the stride. Each pair's far reindeer runs out of step with its partner,
+   so the team looks busy. */
 .s-leg, .s-low, .s-deer { animation: 0.6s linear infinite; }
 .s-leg.fore { animation-name: fore-up; }
 .s-leg.fore .s-low { animation-name: fore-low; }
 .s-leg.hind { animation-name: hind-up; }
 .s-leg.hind .s-low { animation-name: hind-low; }
-.s-leg:not(.far), .s-leg:not(.far) .s-low { animation-delay: -0.558s; }
 .s-deer { animation-name: deer-bob; }
-.rudolph, .rudolph .s-leg.far, .rudolph .s-leg.far .s-low { animation-delay: -0.18s; }
-.rudolph .s-leg:not(.far), .rudolph .s-leg:not(.far) .s-low { animation-delay: -0.138s; }
+/* Each reindeer's stride is offset by its --d; the near legs trail the far
+   ones by 7% of a stride. */
+.s-deer, .s-leg.far, .s-leg.far .s-low { animation-delay: var(--d, 0s); }
+.s-leg:not(.far), .s-leg:not(.far) .s-low { animation-delay: calc(var(--d, 0s) - 0.558s); }
 @keyframes fore-up { 0% { rotate: 10deg; } 15% { rotate: -30deg; } 30% { rotate: -40deg; } 45% { rotate: -10deg; } 62% { rotate: 30deg; } 75% { rotate: 40deg; } 88% { rotate: 20deg; } 100% { rotate: 10deg; } }
 @keyframes fore-low { 0% { rotate: 100deg; } 15% { rotate: 40deg; } 30% { rotate: 5deg; } 45% { rotate: 0deg; } 62% { rotate: 0deg; } 75% { rotate: 45deg; } 88% { rotate: 100deg; } 100% { rotate: 100deg; } }
 @keyframes hind-up { 0% { rotate: -10deg; } 12% { rotate: -5deg; } 25% { rotate: 15deg; } 40% { rotate: 45deg; } 55% { rotate: 60deg; } 70% { rotate: 40deg; } 85% { rotate: 10deg; } 100% { rotate: -10deg; } }
 @keyframes hind-low { 0% { rotate: -45deg; } 12% { rotate: -25deg; } 25% { rotate: -20deg; } 40% { rotate: -10deg; } 55% { rotate: -15deg; } 70% { rotate: -70deg; } 85% { rotate: -75deg; } 100% { rotate: -45deg; } }
-@keyframes deer-bob { 0% { translate: 0 -1.8px; rotate: -1deg; } 20% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 0.6px; rotate: 2.5deg; } 75% { translate: 0 -0.9px; rotate: 1.25deg; } 80% { rotate: 0deg; } 90% { translate: 0 -2.1px; rotate: -0.5deg; } 100% { translate: 0 -1.8px; rotate: -1deg; } }
+@keyframes deer-bob { 0% { translate: 0 -1.2px; rotate: -1deg; } 20% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 0.4px; rotate: 2.5deg; } 75% { translate: 0 -0.6px; rotate: 0.42deg; } 80% { translate: 0 -0.87px; rotate: 0deg; } 90% { translate: 0 -1.4px; rotate: -0.5deg; } 100% { translate: 0 -1.2px; rotate: -1deg; } }
 .s-wave { animation: santa-wave 2.4s ease-in-out infinite; }
 .s-say { animation: say 5s ease-out infinite; }
 .s-say text { font-family: var(--font); }
@@ -444,10 +446,10 @@
 .s-sp:nth-of-type(2) { animation-delay: -0.3s; }
 .s-sp:nth-of-type(3) { animation-delay: -0.6s; }
 .s-sp:nth-of-type(4) { animation-delay: -0.9s; }
-@keyframes ride { from { translate: 0 -2px; rotate: -1deg; } to { translate: 0 3px; rotate: 1.5deg; } }
-@keyframes santa-wave { 0%, 25%, 100% { rotate: 0deg; } 35%, 55%, 75% { rotate: -32deg; } 45%, 65% { rotate: 8deg; } }
+@keyframes ride { from { translate: 0 -3px; rotate: -2deg; } to { translate: 0 3px; rotate: 2deg; } }
+@keyframes santa-wave { 0%, 20%, 100% { rotate: -8deg; } 30%, 50%, 70% { rotate: 24deg; } 40%, 60% { rotate: -14deg; } 80% { rotate: 0deg; } }
 @keyframes nose { from { opacity: 0.2; } to { opacity: 1; } }
-@keyframes nose-glow { from { opacity: 0.15; scale: 0.75; } to { opacity: 1; scale: 1.2; } }
+@keyframes nose-glow { from { opacity: 0.1; scale: 0.75; } to { opacity: 0.5; scale: 1.3; } }
 @keyframes trail { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 0.3; } }
 /* The elves: one swings from the light string, one waves and one shows off
    a present. Only on large screens, where there's room above and below. */
@@ -495,7 +497,8 @@
     .d-santa { position: fixed; top: 42vh; }
 }
 @media not all and (min-width: 900px) and (min-height: 560px) {
-    @media (min-width: 380px) {
+    /* Only with room beside the top-bar buttons. */
+    @media (min-width: 540px) {
         .d-elf.swing { display: block; top: 1px; left: calc(50% + 56px); height: 54px; width: calc(54px * 60 / 110); }
     }
 }
@@ -508,7 +511,7 @@
    1.6vh + 2.5rem + 0.6vh, then 0.8vh of padding). */
 @media (min-width: 900px) and (min-height: 560px) {
     .decor { --ground: calc(3vh + 2.5rem); }
-    .d-santa { --sh: 12vh; top: 52vh; }
+    .d-santa { --sh: 20vh; top: 48vh; }
     .d-nativity { --h: 4.4vh; }
     .d-star { --s: 2.3vh; top: calc(var(--ground) - 4.4vh * 0.87 - var(--s) * 0.85); }
     .d-glow { --s: 13vh; top: calc(var(--ground) - 4.4vh * 0.87 - 2.3vh * 0.35 - var(--s) / 2); }
@@ -539,88 +542,19 @@
 [data-theme="christmas"] .planner { position: relative; }
 [data-theme="christmas"] .planner::after { inset: 0 0 auto; border-radius: var(--radius) var(--radius) 0 0; }
 
-/* Snow: four sheets of uneven flakes at different depths. Far ones are
-   small and slow and drift with the wind; near ones are bigger and faster.
-   Each pair sways gently from side to side. A fifth sheet in the back layer
-   carries a few six-armed flakes (decor/flakes.svg, one big tile so they
-   don't line up; behind the cards, so never over the times). The near pair is in the front
-   layer, so a few big soft flakes drift over the cards too. A sheet is one tile larger
-   than the page and only moves (no repaints), which keeps small wall-screen
-   devices cool; it moves exactly one tile per loop, so it never jumps. */
-.d-snow { inset: 0; animation: snow-sway 9s ease-in-out infinite alternate; }
-.d-snow.near { animation-duration: 6.5s; animation-delay: -3s; animation-direction: alternate-reverse; }
-.d-snow::before, .d-snow::after {
-    content: "";
-    position: absolute;
-    left: calc(-1 * var(--w) - 40px);
-    right: -40px;
-    top: calc(-1 * var(--h));
-    bottom: 0;
-    background-size: var(--w) var(--h);
-    animation: snow var(--d) linear infinite;
+/* Falling snow: spinning six-armed crystals drawn on a canvas (script.js,
+   after javalin.io's), only in the Christmas theme. Over the cards (they
+   cover most of a wall screen) but under Santa and the elves. */
+.snowfall { display: none; }
+[data-theme="christmas"] .snowfall {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
 }
-.d-snow::before {
-    --w: 230px; --h: 460px; --dx: 230px; --d: 80s;
-    opacity: 0.8;
-    background-image:
-        radial-gradient(2.6px 2.6px at 5px 114px, #fff 35%, rgba(255, 238, 214, 0.5) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.7px 2.7px at 245px 197px, #fff 35%, rgba(255, 238, 214, 0.7) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.2px 2.2px at 42px 294px, #fff 35%, rgba(255, 238, 214, 0.61) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.6px 2.6px at 143px 177px, #fff 35%, rgba(255, 238, 214, 0.47) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.1px 2.1px at 214px 393px, #fff 35%, rgba(255, 238, 214, 0.68) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(1.9px 1.9px at 55px 9px, #fff 35%, rgba(255, 238, 214, 0.46) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.6px 2.6px at 95px 354px, #fff 35%, rgba(255, 238, 214, 0.59) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.2px 2.2px at 102px 379px, #fff 35%, rgba(255, 238, 214, 0.64) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.2px 2.2px at 201px 64px, #fff 35%, rgba(255, 238, 214, 0.55) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.8px 2.8px at 5px 143px, #fff 35%, rgba(255, 238, 214, 0.67) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.8px 2.8px at 308px 160px, #fff 35%, rgba(255, 238, 214, 0.7) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(1.8px 1.8px at 99px 205px, #fff 35%, rgba(255, 238, 214, 0.7) 65%, rgba(255, 238, 214, 0));
-}
-.d-snow::after {
-    --w: 340px; --h: 510px; --dx: 0px; --d: 42s;
-    background-image:
-        radial-gradient(1.9px 1.9px at 34px 320px, #fff 35%, rgba(255, 238, 214, 0.5) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.5px 2.5px at 223px 402px, #fff 35%, rgba(255, 238, 214, 0.53) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.4px 2.4px at 237px 190px, #fff 35%, rgba(255, 238, 214, 0.52) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.6px 2.6px at 129px 46px, #fff 35%, rgba(255, 238, 214, 0.59) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.3px 2.3px at 180px 378px, #fff 35%, rgba(255, 238, 214, 0.56) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.4px 2.4px at 42px 65px, #fff 35%, rgba(255, 238, 214, 0.58) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.0px 2.0px at 180px 82px, #fff 35%, rgba(255, 238, 214, 0.68) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.2px 2.2px at 44px 396px, #fff 35%, rgba(255, 238, 214, 0.59) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.6px 2.6px at 165px 179px, #fff 35%, rgba(255, 238, 214, 0.62) 65%, rgba(255, 238, 214, 0));
-}
-.d-snow.near::before {
-    --w: 520px; --h: 780px; --dx: 0px; --d: 24s;
-    opacity: 0.8;
-    background-image:
-        radial-gradient(4.0px 4.0px at 303px 474px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0)),
-        radial-gradient(3.3px 3.3px at 53px 282px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0)),
-        radial-gradient(3.9px 3.9px at 346px 72px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0)),
-        radial-gradient(3.3px 3.3px at 365px 323px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0)),
-        radial-gradient(4.1px 4.1px at 355px 463px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0));
-}
-.d-snow.near::after {
-    --w: 410px; --h: 615px; --dx: 410px; --d: 60s;
-    opacity: 0.85;
-    background-image:
-        radial-gradient(1.6px 1.6px at 201px 359px, #fff 35%, rgba(255, 238, 214, 0.46) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(1.8px 1.8px at 90px 123px, #fff 35%, rgba(255, 238, 214, 0.57) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(1.6px 1.6px at 151px 136px, #fff 35%, rgba(255, 238, 214, 0.63) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(1.7px 1.7px at 258px 86px, #fff 35%, rgba(255, 238, 214, 0.49) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(1.7px 1.7px at 146px 144px, #fff 35%, rgba(255, 238, 214, 0.65) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(2.1px 2.1px at 147px 430px, #fff 35%, rgba(255, 238, 214, 0.7) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(1.9px 1.9px at 198px 240px, #fff 35%, rgba(255, 238, 214, 0.49) 65%, rgba(255, 238, 214, 0)),
-        radial-gradient(1.5px 1.5px at 122px 242px, #fff 35%, rgba(255, 238, 214, 0.45) 65%, rgba(255, 238, 214, 0));
-}
-.d-snow.flakes { animation-duration: 11s; animation-delay: -5s; }
-.d-snow.flakes::before {
-    --w: 2100px; --h: 1200px; --dx: 0px; --d: 100s;
-    opacity: 0.85;
-    background-image: url(decor/flakes.svg);
-}
-.d-snow.flakes::after { display: none; }
-@keyframes snow { to { translate: var(--dx) var(--h); } }
-@keyframes snow-sway { from { translate: -18px 0; } to { translate: 18px 0; } }
 /* Snow on the ground along the bottom (the end of the page on phones). */
 .d-bank {
     left: 0;
