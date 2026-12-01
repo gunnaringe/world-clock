@@ -14,13 +14,20 @@
     src: url(fonts/vt323-latin.woff2) format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Mountains of Christmas Bold (Apache 2.0, see fonts/LICENSE-MountainsOfChristmas.txt)
-   for headings in the Christmas theme; only downloaded when that theme uses it. */
+/* Dancing Script Bold (SIL OFL, see fonts/OFL-DancingScript.txt) for headings
+   in the Christmas theme; only downloaded when that theme uses it. */
 @font-face {
-    font-family: "Mountains of Christmas";
+    font-family: "Dancing Script";
     font-weight: 700;
     font-display: swap;
-    src: url(fonts/mountains-of-christmas-bold-latin.woff2) format("woff2");
+    src: url(fonts/dancing-script-bold-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Dancing Script";
+    font-weight: 700;
+    font-display: swap;
+    src: url(fonts/dancing-script-bold-latin.woff2) format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -147,38 +154,59 @@
 [data-theme="hacker"] .preset-actions > :is(.btn, .chip) { border-radius: 2px; }
 [data-theme="hacker"] .switch span::after { border-radius: 1px; }
 
+/* Christmas: a warm, dark room lit by candles and tree lights. Cream text,
+   champagne gold for everything that stands out, and red and green only in
+   the drawings. */
 [data-theme="christmas"] {
-    --bg: #e9f0f8;
-    --bg-glow-1: rgba(255, 196, 80, 0.26);
-    --bg-glow-2: rgba(60, 160, 100, 0.16);
-    --card: rgba(255, 255, 255, 0.78);
-    --card-strong: #fff;
-    --border: rgba(31, 100, 66, 0.16);
-    --text: #173a2a;
-    --muted: #4c6658;
-    --faint: #8ba093;
-    --accent: #c8323c;
-    --accent-soft: rgba(200, 50, 60, 0.1);
-    --sel: rgba(200, 50, 60, 0.18);
-    --on-accent: #fff;
-    --danger: #c8323c;
+    --bg: #1c1412;
+    --bg-glow-1: rgba(255, 176, 80, 0.2);
+    --bg-glow-2: rgba(190, 60, 40, 0.12);
+    --card: rgba(36, 26, 22, 0.6);
+    --card-strong: #33251f;
+    --border: rgba(255, 236, 205, 0.14);
+    --text: #fbf3e6;
+    --muted: #dccab2;
+    --faint: #9c8a74;
+    --accent: #e3c27c;
+    --accent-soft: rgba(216, 181, 109, 0.15);
+    --sel: rgba(216, 181, 109, 0.28);
+    --on-accent: #24170a;
+    --danger: #ff8a78;
 
-    --work: #1d8a4f;
-    --work-bg: rgba(29, 138, 79, 0.15);
-    --edge: #b7791f;
-    --edge-bg: rgba(230, 170, 40, 0.2);
-    --night: #5468a8;
-    --night-bg: rgba(84, 104, 168, 0.08);
+    --work: #8fc59b;
+    --work-bg: rgba(120, 190, 135, 0.16);
+    --edge: #e3b866;
+    --edge-bg: rgba(227, 184, 102, 0.15);
+    --night: #aa9de6;
+    --night-bg: rgba(150, 130, 220, 0.07);
 
-    --shadow: 0 1px 2px rgba(23, 58, 42, 0.05), 0 12px 32px -16px rgba(23, 58, 42, 0.22);
-    color-scheme: light;
+    /* Metallic gold: highlight, mid gold, a darker band, highlight again. */
+    --gold-metal: linear-gradient(135deg, #fff1c8 0%, #e3c27c 22%, #ad8336 48%, #f1d999 62%, #a2772d 84%, #d6b26a 100%);
+    --shadow: 0 1px 0 rgba(255, 236, 205, 0.05) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.7);
+    color-scheme: dark;
 }
+/* Bokeh: out-of-focus tree lights, warmest at the top behind the stable,
+   under a dark wash so they stay in the background. Drawn once, never moves. */
 [data-theme="christmas"] body {
     background:
-        radial-gradient(40rem 24rem at 50% -8%, var(--bg-glow-1), transparent 60%),
-        radial-gradient(50rem 36rem at 0% 110%, var(--bg-glow-2), transparent 60%),
-        radial-gradient(50rem 36rem at 100% 110%, var(--bg-glow-2), transparent 60%),
-        linear-gradient(#d7e4f2, var(--bg) 40%);
+        radial-gradient(ellipse 120% 90% at 50% 45%, transparent 40%, rgba(14, 9, 8, 0.4)),
+        radial-gradient(circle 5.5vmax at 8% 18%, rgba(255, 190, 100, 0.60), rgba(255, 190, 100, 0.38) 55%, transparent 72%),
+        radial-gradient(circle 3.5vmax at 18% 8%, rgba(255, 220, 150, 0.57), rgba(255, 220, 150, 0.30) 55%, transparent 72%),
+        radial-gradient(circle 4vmax at 30% 30%, rgba(230, 90, 60, 0.42), rgba(230, 90, 60, 0.23) 55%, transparent 72%),
+        radial-gradient(circle 6vmax at 41% 6%, rgba(255, 200, 110, 0.49), rgba(255, 200, 110, 0.27) 55%, transparent 72%),
+        radial-gradient(circle 7vmax at 57% 3%, rgba(255, 186, 90, 0.57), rgba(255, 186, 90, 0.30) 55%, transparent 72%),
+        radial-gradient(circle 3vmax at 66% 16%, rgba(255, 230, 170, 0.57), rgba(255, 230, 170, 0.30) 55%, transparent 72%),
+        radial-gradient(circle 5vmax at 80% 9%, rgba(240, 120, 70, 0.46), rgba(240, 120, 70, 0.25) 55%, transparent 72%),
+        radial-gradient(circle 6.5vmax at 94% 26%, rgba(255, 196, 110, 0.57), rgba(255, 196, 110, 0.30) 55%, transparent 72%),
+        radial-gradient(circle 4.5vmax at 3% 55%, rgba(255, 170, 80, 0.46), rgba(255, 170, 80, 0.25) 55%, transparent 72%),
+        radial-gradient(circle 3.5vmax at 97% 62%, rgba(255, 220, 150, 0.42), rgba(255, 220, 150, 0.23) 55%, transparent 72%),
+        radial-gradient(circle 5vmax at 12% 88%, rgba(220, 80, 60, 0.38), rgba(220, 80, 60, 0.19) 55%, transparent 72%),
+        radial-gradient(circle 6vmax at 88% 92%, rgba(255, 186, 90, 0.46), rgba(255, 186, 90, 0.25) 55%, transparent 72%),
+        radial-gradient(circle 4vmax at 52% 97%, rgba(255, 210, 140, 0.30), rgba(255, 210, 140, 0.15) 55%, transparent 72%),
+        radial-gradient(60rem 30rem at 50% -6%, var(--bg-glow-1), transparent 65%),
+        radial-gradient(40rem 30rem at 0% 100%, var(--bg-glow-2), transparent 60%),
+        radial-gradient(40rem 30rem at 100% 100%, var(--bg-glow-2), transparent 60%),
+        var(--bg);
     background-attachment: fixed;
 }
 /* A gold star for the dot by the name; it twinkles. */
@@ -186,7 +214,7 @@
     width: 0.95em;
     height: 0.95em;
     border-radius: 0;
-    background: #e3a922;
+    background: var(--gold-metal);
     box-shadow: none;
     clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
     animation: twinkle-small 5.3s ease-in-out infinite;
@@ -194,7 +222,13 @@
 @keyframes twinkle-small { 0%, 84%, 100% { scale: 1; rotate: 0deg; } 90% { scale: 1.35; rotate: 18deg; } 95% { scale: 0.9; } }
 /* Selected hours get a candy-cane stripe. */
 [data-theme="christmas"] tbody tr.sel td {
-    background-image: repeating-linear-gradient(135deg, rgba(200, 50, 60, 0.24) 0 0.5em, rgba(255, 255, 255, 0.55) 0.5em 1em);
+    background-image: repeating-linear-gradient(135deg, rgba(210, 60, 60, 0.38) 0 0.5em, rgba(251, 243, 230, 0.1) 0.5em 1em);
+}
+/* Buttons in metallic gold. */
+[data-theme="christmas"] .btn:not(.ghost) {
+    background: var(--gold-metal);
+    border-color: #ad8336;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
 }
 
 /* ---------- Christmas decorations ----------
@@ -215,17 +249,26 @@
 [data-theme="christmas"] body:not(.settings-page) { position: relative; }
 [data-theme="christmas"] .decor.front { z-index: 5; }
 
-/* Festive headings; the times, dates and table keep the plain font. */
+/* Festive headings in a gold script; the times, dates and table keep the
+   plain font. Script fonts read small, so they're scaled up. */
 [data-theme="christmas"] body:not(.settings-page) :is(.brand, .clock-name, .planner-head h2, .th-name) {
-    font-family: "Mountains of Christmas", var(--font);
+    font-family: "Dancing Script", var(--font);
     font-weight: 700;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
 }
-[data-theme="christmas"] body:not(.settings-page) .brand { font-size: 1.25rem; color: var(--text); }
-[data-theme="christmas"] body:not(.settings-page) .clock-name { font-size: 1.4rem; line-height: 1.15; }
-[data-theme="christmas"] body:not(.settings-page) .planner-head h2 { font-size: 1.35rem; }
-[data-theme="christmas"] body:not(.settings-page) .th-name { font-size: 1.15em; }
-[data-theme="christmas"] .s-say text { font-family: "Mountains of Christmas", var(--font); font-size: 14px; }
+[data-theme="christmas"] body:not(.settings-page) :is(.brand, .clock-name, .planner-head h2) {
+    background: var(--gold-metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+[data-theme="christmas"] body:not(.settings-page) .th-name { color: #f1d999; }
+[data-theme="christmas"] body:not(.settings-page) .brand { font-size: 1.45rem; }
+[data-theme="christmas"] body:not(.settings-page) .clock-name { font-size: 1.6rem; line-height: 1.15; }
+[data-theme="christmas"] body:not(.settings-page) .planner-head h2 { font-size: 1.55rem; }
+[data-theme="christmas"] body:not(.settings-page) .th-name { font-size: 1.3em; line-height: 1.1; }
+[data-theme="christmas"] .s-say text { font-family: "Dancing Script", var(--font); font-size: 15px; }
 .decor > * { position: absolute; background: no-repeat center / contain; }
 
 /* A light string along the top edge; half the bulbs glow, then the others.
@@ -244,15 +287,15 @@
     position: absolute;
     inset: 0;
     background-image:
-        radial-gradient(circle at var(--a) 58%, rgba(255, 214, 110, 0.95), transparent calc(var(--lh) * 0.45)),
-        radial-gradient(circle at var(--b) 58%, rgba(255, 214, 110, 0.95), transparent calc(var(--lh) * 0.45));
+        radial-gradient(circle at var(--a) 58%, rgba(255, 214, 110, 0.95), transparent calc(var(--lh) * 0.7)),
+        radial-gradient(circle at var(--b) 58%, rgba(255, 214, 110, 0.95), transparent calc(var(--lh) * 0.7));
     background-size: calc(var(--lh) * 5) 100%;
     background-repeat: repeat-x;
     animation: twinkle 1.6s ease-in-out infinite alternate;
 }
 .d-lights::before { --a: 12.5%; --b: 62.5%; }
 .d-lights::after  { --a: 37.5%; --b: 87.5%; animation-delay: -1.6s; }
-@keyframes twinkle { from { opacity: 0.05; } to { opacity: 0.8; } }
+@keyframes twinkle { from { opacity: 0.1; } to { opacity: 1; } }
 
 /* Between the name and the buttons: the star over the stable, and trees on
    each side. Sizes for phones and small windows first. */
@@ -270,12 +313,12 @@
 @keyframes star-dim { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.45; scale: 0.92; } }
 
 .d-glow {
-    --s: 56px;
+    --s: 90px;
     top: calc(11px - var(--s) / 2);
     width: var(--s);
     height: var(--s);
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(255, 196, 60, 0.6), transparent);
+    background: radial-gradient(closest-side, rgba(255, 196, 90, 0.55), rgba(255, 196, 90, 0.2) 55%, transparent);
     animation: glow-dim 7s ease-in-out infinite;
 }
 @keyframes glow-dim { 0%, 100% { opacity: 0.95; scale: 1.08; } 50% { opacity: 0.3; scale: 0.86; } }
@@ -351,6 +394,8 @@
     13.3% { translate: calc(100vw + 5%) 0; }
     100% { translate: calc(100vw + 5%) 0; }
 }
+/* A faint warm halo so the sleigh and reindeer stand out on the dark sky. */
+.d-santa svg { filter: drop-shadow(0 0 1.5px rgba(255, 226, 160, 0.7)) drop-shadow(0 0 10px rgba(255, 190, 100, 0.25)); }
 .s-ride { animation: ride 1.6s ease-in-out infinite alternate; }
 .s-legf, .s-legb { animation: gallop 0.5s ease-in-out infinite alternate; }
 .s-legb { animation-direction: alternate-reverse; }
@@ -433,7 +478,7 @@
     .d-santa { --sh: 12vh; top: 52vh; }
     .d-nativity { --h: 4.4vh; }
     .d-star { --s: 2.3vh; top: calc(var(--ground) - 4.4vh * 0.87 - var(--s) * 0.85); }
-    .d-glow { --s: 7vh; top: calc(var(--ground) - 4.4vh * 0.87 - 2.3vh * 0.35 - var(--s) / 2); }
+    .d-glow { --s: 13vh; top: calc(var(--ground) - 4.4vh * 0.87 - 2.3vh * 0.35 - var(--s) / 2); }
     .d-tree { display: block; --h: 4.6vh; top: calc(var(--ground) - var(--h) * 0.99); }
     .d-tree.l1 { left: calc(50% - 7.6vh); }
     .d-tree.r1 { left: calc(50% + 7.6vh); }
@@ -463,7 +508,9 @@
 
 /* Snow: four sheets of uneven flakes at different depths. Far ones are
    small and slow and drift with the wind; near ones are bigger and faster.
-   Each pair sways gently from side to side. The near pair is in the front
+   Each pair sways gently from side to side. A fifth sheet in the back layer
+   carries a few six-armed flakes (decor/flakes.svg, one big tile so they
+   don't line up; behind the cards, so never over the times). The near pair is in the front
    layer, so a few big soft flakes drift over the cards too. A sheet is one tile larger
    than the page and only moves (no repaints), which keeps small wall-screen
    devices cool; it moves exactly one tile per loop, so it never jumps. */
@@ -483,55 +530,62 @@
     --w: 230px; --h: 460px; --dx: 230px; --d: 80s;
     opacity: 0.8;
     background-image:
-        radial-gradient(2.6px 2.6px at 5px 114px, #fff 35%, rgba(120, 150, 190, 0.5) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.7px 2.7px at 245px 197px, #fff 35%, rgba(120, 150, 190, 0.7) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.2px 2.2px at 42px 294px, #fff 35%, rgba(120, 150, 190, 0.61) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.6px 2.6px at 143px 177px, #fff 35%, rgba(120, 150, 190, 0.47) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.1px 2.1px at 214px 393px, #fff 35%, rgba(120, 150, 190, 0.68) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(1.9px 1.9px at 55px 9px, #fff 35%, rgba(120, 150, 190, 0.46) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.6px 2.6px at 95px 354px, #fff 35%, rgba(120, 150, 190, 0.59) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.2px 2.2px at 102px 379px, #fff 35%, rgba(120, 150, 190, 0.64) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.2px 2.2px at 201px 64px, #fff 35%, rgba(120, 150, 190, 0.55) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.8px 2.8px at 5px 143px, #fff 35%, rgba(120, 150, 190, 0.67) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.8px 2.8px at 308px 160px, #fff 35%, rgba(120, 150, 190, 0.7) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(1.8px 1.8px at 99px 205px, #fff 35%, rgba(120, 150, 190, 0.7) 65%, rgba(120, 150, 190, 0));
+        radial-gradient(2.6px 2.6px at 5px 114px, #fff 35%, rgba(255, 238, 214, 0.5) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.7px 2.7px at 245px 197px, #fff 35%, rgba(255, 238, 214, 0.7) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.2px 2.2px at 42px 294px, #fff 35%, rgba(255, 238, 214, 0.61) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.6px 2.6px at 143px 177px, #fff 35%, rgba(255, 238, 214, 0.47) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.1px 2.1px at 214px 393px, #fff 35%, rgba(255, 238, 214, 0.68) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(1.9px 1.9px at 55px 9px, #fff 35%, rgba(255, 238, 214, 0.46) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.6px 2.6px at 95px 354px, #fff 35%, rgba(255, 238, 214, 0.59) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.2px 2.2px at 102px 379px, #fff 35%, rgba(255, 238, 214, 0.64) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.2px 2.2px at 201px 64px, #fff 35%, rgba(255, 238, 214, 0.55) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.8px 2.8px at 5px 143px, #fff 35%, rgba(255, 238, 214, 0.67) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.8px 2.8px at 308px 160px, #fff 35%, rgba(255, 238, 214, 0.7) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(1.8px 1.8px at 99px 205px, #fff 35%, rgba(255, 238, 214, 0.7) 65%, rgba(255, 238, 214, 0));
 }
 .d-snow::after {
     --w: 340px; --h: 510px; --dx: 0px; --d: 42s;
     background-image:
-        radial-gradient(1.9px 1.9px at 34px 320px, #fff 35%, rgba(120, 150, 190, 0.5) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.5px 2.5px at 223px 402px, #fff 35%, rgba(120, 150, 190, 0.53) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.4px 2.4px at 237px 190px, #fff 35%, rgba(120, 150, 190, 0.52) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.6px 2.6px at 129px 46px, #fff 35%, rgba(120, 150, 190, 0.59) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.3px 2.3px at 180px 378px, #fff 35%, rgba(120, 150, 190, 0.56) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.4px 2.4px at 42px 65px, #fff 35%, rgba(120, 150, 190, 0.58) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.0px 2.0px at 180px 82px, #fff 35%, rgba(120, 150, 190, 0.68) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.2px 2.2px at 44px 396px, #fff 35%, rgba(120, 150, 190, 0.59) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.6px 2.6px at 165px 179px, #fff 35%, rgba(120, 150, 190, 0.62) 65%, rgba(120, 150, 190, 0));
+        radial-gradient(1.9px 1.9px at 34px 320px, #fff 35%, rgba(255, 238, 214, 0.5) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.5px 2.5px at 223px 402px, #fff 35%, rgba(255, 238, 214, 0.53) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.4px 2.4px at 237px 190px, #fff 35%, rgba(255, 238, 214, 0.52) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.6px 2.6px at 129px 46px, #fff 35%, rgba(255, 238, 214, 0.59) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.3px 2.3px at 180px 378px, #fff 35%, rgba(255, 238, 214, 0.56) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.4px 2.4px at 42px 65px, #fff 35%, rgba(255, 238, 214, 0.58) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.0px 2.0px at 180px 82px, #fff 35%, rgba(255, 238, 214, 0.68) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.2px 2.2px at 44px 396px, #fff 35%, rgba(255, 238, 214, 0.59) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.6px 2.6px at 165px 179px, #fff 35%, rgba(255, 238, 214, 0.62) 65%, rgba(255, 238, 214, 0));
 }
 .d-snow.near::before {
     --w: 520px; --h: 780px; --dx: 0px; --d: 24s;
     opacity: 0.8;
     background-image:
-        radial-gradient(4.0px 4.0px at 303px 474px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(120, 150, 190, 0)),
-        radial-gradient(3.3px 3.3px at 53px 282px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(120, 150, 190, 0)),
-        radial-gradient(3.9px 3.9px at 346px 72px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(120, 150, 190, 0)),
-        radial-gradient(3.3px 3.3px at 365px 323px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(120, 150, 190, 0)),
-        radial-gradient(4.1px 4.1px at 355px 463px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(120, 150, 190, 0));
+        radial-gradient(4.0px 4.0px at 303px 474px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0)),
+        radial-gradient(3.3px 3.3px at 53px 282px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0)),
+        radial-gradient(3.9px 3.9px at 346px 72px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0)),
+        radial-gradient(3.3px 3.3px at 365px 323px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0)),
+        radial-gradient(4.1px 4.1px at 355px 463px, #fff 20%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 238, 214, 0));
 }
 .d-snow.near::after {
     --w: 410px; --h: 615px; --dx: 410px; --d: 60s;
     opacity: 0.85;
     background-image:
-        radial-gradient(1.6px 1.6px at 201px 359px, #fff 35%, rgba(120, 150, 190, 0.46) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(1.8px 1.8px at 90px 123px, #fff 35%, rgba(120, 150, 190, 0.57) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(1.6px 1.6px at 151px 136px, #fff 35%, rgba(120, 150, 190, 0.63) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(1.7px 1.7px at 258px 86px, #fff 35%, rgba(120, 150, 190, 0.49) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(1.7px 1.7px at 146px 144px, #fff 35%, rgba(120, 150, 190, 0.65) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(2.1px 2.1px at 147px 430px, #fff 35%, rgba(120, 150, 190, 0.7) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(1.9px 1.9px at 198px 240px, #fff 35%, rgba(120, 150, 190, 0.49) 65%, rgba(120, 150, 190, 0)),
-        radial-gradient(1.5px 1.5px at 122px 242px, #fff 35%, rgba(120, 150, 190, 0.45) 65%, rgba(120, 150, 190, 0));
+        radial-gradient(1.6px 1.6px at 201px 359px, #fff 35%, rgba(255, 238, 214, 0.46) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(1.8px 1.8px at 90px 123px, #fff 35%, rgba(255, 238, 214, 0.57) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(1.6px 1.6px at 151px 136px, #fff 35%, rgba(255, 238, 214, 0.63) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(1.7px 1.7px at 258px 86px, #fff 35%, rgba(255, 238, 214, 0.49) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(1.7px 1.7px at 146px 144px, #fff 35%, rgba(255, 238, 214, 0.65) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(2.1px 2.1px at 147px 430px, #fff 35%, rgba(255, 238, 214, 0.7) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(1.9px 1.9px at 198px 240px, #fff 35%, rgba(255, 238, 214, 0.49) 65%, rgba(255, 238, 214, 0)),
+        radial-gradient(1.5px 1.5px at 122px 242px, #fff 35%, rgba(255, 238, 214, 0.45) 65%, rgba(255, 238, 214, 0));
 }
+.d-snow.flakes { animation-duration: 11s; animation-delay: -5s; }
+.d-snow.flakes::before {
+    --w: 2100px; --h: 1200px; --dx: 0px; --d: 100s;
+    opacity: 0.85;
+    background-image: url(decor/flakes.svg);
+}
+.d-snow.flakes::after { display: none; }
 @keyframes snow { to { translate: var(--dx) var(--h); } }
 @keyframes snow-sway { from { translate: -18px 0; } to { translate: 18px 0; } }
 /* Snow on the ground along the bottom (the end of the page on phones). */

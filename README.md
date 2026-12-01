@@ -30,7 +30,7 @@ and evening, and night. Made for office wall screens as much as for phones.
 - 🔗 **Share setup** — one link sets up another screen or device the same way.
   Opening someone's link shows their setup without losing yours: keep it as a
   preset, or go back.
-- ⚙️ Themes (auto, light, dark, hacker, Christmas — a light, snowy theme with a
+- ⚙️ Themes (auto, light, dark, hacker, Christmas — a warm, dark theme in cream and gold with candlelit bokeh, a
   living nativity scene, Santa's sleigh, trees, elves and falling snow), 12/24-hour, optional seconds,
   English or Norwegian, show your own time zone, hide the big clocks.
 - 📲 **Installable, works offline**, no accounts, no tracking, no third-party

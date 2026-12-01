@@ -790,7 +790,7 @@ function renderPresets() {
 // (loaded offline), reload anyway to get off the cached copy.
 
 const APP_FILES = ['./', 'styles.css', 'i18n.js', 'common.js', 'theme.js', 'script.js',
-    'decor/lights.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg'];
+    'decor/lights.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg', 'decor/flakes.svg'];
 let baseline;
 let nextCheck = nextFourAm(new Date());
 

@@ -7,9 +7,9 @@ screens left running for weeks; phones and laptops second.
 
 No build, no dependencies, no third-party requests (system fonts, plus
 self-hosted VT323 in `fonts/` for the hacker theme — SIL OFL, keep
-`fonts/OFL-VT323.txt`; Mountains of Christmas Bold for the Christmas theme's
-headings only, never the times or table — Apache 2.0, keep
-`fonts/LICENSE-MountainsOfChristmas.txt`), so it works offline. Keep it that way.
+`fonts/OFL-VT323.txt`; Dancing Script Bold for the Christmas theme's
+headings only, never the times or table — SIL OFL, keep
+`fonts/OFL-DancingScript.txt`), so it works offline. Keep it that way.
 
 - `index.html` + `script.js` — clocks and the 24-hour table.
 - `settings.html` + `settings.js` — settings page: one column, two from
@@ -28,10 +28,12 @@ headings only, never the times or table — Apache 2.0, keep
   still don't fit, but not below `MIN_TD_PX` (13 px): then the table scrolls
   inside its card (`.table-scroll.scrolls`, sticky headings) and goes back to
   the top after a minute left alone. Below 760 px tall the clocks shrink more.
-- Christmas theme (light): the drawings that move (Santa, manger, elves, and
+- Christmas theme (dark: warm brown, cream text, metallic gold `--gold-metal`
+  for headings and buttons, a static CSS bokeh background; red and green only
+  in the drawings): the drawings that move (Santa, manger, elves, and
   a tree `<template>` that `script.js` copies into each `.d-tree`) are inline
   SVG in `index.html`, animated from `styles.css`; `decor/` holds the static
-  tiles (lights, snow). Only `index.html` has the `.decor` layers (back:
+  tiles (lights, snow, snowflakes). Only `index.html` has the `.decor` layers (back:
   behind everything; front: the elves), so settings gets the colours only.
   Animate with transform/opacity only (wall screens), and SVG parts inside a
   `transform="translate(...)"` group take `transform-origin` in that group's
