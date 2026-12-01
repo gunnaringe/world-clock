@@ -936,7 +936,7 @@ document.getElementById('santa').addEventListener('click', sendSanta);
             const r = santa.getBoundingClientRect();
             if (r.right < 0 || r.left > innerWidth) continue;
             const k = r.height / 90; // px per sleigh unit (the viewBox is 216 x 90)
-            const x = r.left + 33 * k, y = r.top + (83 + Math.sin(performance.now() / 200)) * k; // the runner's back end
+            const x = r.left + 33 * k, y = r.top + (79 + Math.sin(performance.now() / 200)) * k; // the runner's back end
             if (x < 0 || x > innerWidth) continue;
             // A star glyph is much bigger than a dot at the same size, so stars get smaller sizes.
             const star = Math.random() < 0.25;
@@ -946,7 +946,7 @@ document.getElementById('santa').addEventListener('click', sendSanta);
             const size = (star ? 6 + Math.random() * 4 : 10 + Math.random() * 8) * k;
             dust.style.cssText = `left:${x - box.left}px;top:${y - box.top}px;font-size:${size}px;--fall:${18 * k}px`;
             layer.append(dust);
-            setTimeout(() => dust.remove(), 2600);
+            setTimeout(() => dust.remove(), 1700);
         }
     }, 90);
 })();
