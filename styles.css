@@ -392,6 +392,16 @@
     translate: -105% 0;
     animation: fly 150s linear 6s infinite;
 }
+/* Extra sleighs sent with the Santa button while he's already flying: one
+   pass (the first 20 s of `fly`), a little higher or lower (--dy), then gone. */
+.d-santa.extra { margin-top: var(--dy, 0); animation: fly-once 20s linear forwards; }
+@keyframes fly-once {
+    0% { translate: -105% 0; }
+    25% { translate: calc(25vw - 77.5%) -3.5vh; }
+    50% { translate: calc(50vw - 50%) -5vh; }
+    75% { translate: calc(75vw - 22.5%) -3.5vh; }
+    100% { translate: calc(100vw + 5%) 0; }
+}
 @keyframes fly {
     0% { translate: -105% 0; }
     3.3% { translate: calc(25vw - 77.5%) -3.5vh; }

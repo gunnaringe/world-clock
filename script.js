@@ -897,17 +897,28 @@ addEventListener('hashchange', takeHash);
 const treeTpl = document.getElementById('tree-tpl');
 if (treeTpl) for (const el of document.querySelectorAll('.d-tree')) el.append(treeTpl.content.cloneNode(true));
 
-// The Santa button (Christmas theme only) sends him across right away, unless
-// he's already on his way; his next pass is then two and a half minutes later.
-// The flight is the CSS animation `fly` (150 s per loop, starting after 6 s).
-const SANTA_DELAY = 6e3, SANTA_LOOP = 150e3, SANTA_SHOWN = 0.133;
+// The Santa button (Christmas theme only) sends him across right away; his
+// next pass is then two and a half minutes later. The flight is the CSS
+// animation `fly` (150 s per loop, starting after 6 s). If he's already on his
+// way, another sleigh follows a little higher or lower (a copy that flies once,
+// `.d-santa.extra`), at most MAX_EXTRA at a time.
+const SANTA_DELAY = 6e3, SANTA_LOOP = 150e3, SANTA_SHOWN = 0.133, MAX_EXTRA = 4;
 function sendSanta() {
     if (document.documentElement.dataset.theme !== 'christmas') return;
-    const fly = document.querySelector('.d-santa')?.getAnimations().find((a) => a.animationName === 'fly');
+    const santa = document.querySelector('.d-santa:not(.extra)');
+    const fly = santa?.getAnimations().find((a) => a.animationName === 'fly');
     if (!fly) return; // reduced motion: no flight
     const t = fly.currentTime - SANTA_DELAY;
-    if (t >= 0 && (t % SANTA_LOOP) / SANTA_LOOP < SANTA_SHOWN) return;
-    fly.currentTime = SANTA_DELAY;
+    if (!(t >= 0 && (t % SANTA_LOOP) / SANTA_LOOP < SANTA_SHOWN)) {
+        fly.currentTime = SANTA_DELAY;
+        return;
+    }
+    if (document.querySelectorAll('.d-santa.extra').length >= MAX_EXTRA) return;
+    const extra = santa.cloneNode(true);
+    extra.classList.add('extra');
+    extra.style.setProperty('--dy', `${Math.round(Math.random() * 30 - 18)}vh`);
+    extra.addEventListener('animationend', (e) => { if (e.target === extra) extra.remove(); });
+    santa.after(extra);
 }
 document.getElementById('santa').addEventListener('click', sendSanta);
 addEventListener('keydown', (e) => {
