@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48">
+  <!-- Glow of the 2nd and 4th bulb of decor/lights.svg (same width, twice as tall so it isn't cut). -->
+  <defs><radialGradient id="g1"><stop offset="0" stop-color="#ffd36e" stop-opacity="0.95"/><stop offset="0.35" stop-color="#ffd36e" stop-opacity="0.45"/><stop offset="1" stop-color="#ffd36e" stop-opacity="0"/></radialGradient><radialGradient id="g3"><stop offset="0" stop-color="#8fb4ff" stop-opacity="0.95"/><stop offset="0.35" stop-color="#8fb4ff" stop-opacity="0.45"/><stop offset="1" stop-color="#8fb4ff" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="45" cy="14" r="17" fill="url(#g1)"/><circle cx="105" cy="14" r="17" fill="url(#g3)"/>
+</svg>

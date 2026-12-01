@@ -790,7 +790,7 @@ function renderPresets() {
 // (loaded offline), reload anyway to get off the cached copy.
 
 const APP_FILES = ['./', 'styles.css', 'i18n.js', 'common.js', 'theme.js', 'script.js',
-    'decor/lights.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg'];
+    'decor/lights.svg', 'decor/lights-glow-a.svg', 'decor/lights-glow-b.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg'];
 let baseline;
 let nextCheck = nextFourAm(new Date());
 
@@ -902,7 +902,7 @@ if (treeTpl) for (const el of document.querySelectorAll('.d-tree')) el.append(tr
 // animation `fly` (150 s per loop, starting after 6 s). If he's already on his
 // way, another sleigh follows a little higher or lower (a copy that flies once,
 // `.d-santa.extra`), at most MAX_EXTRA at a time.
-const SANTA_DELAY = 6e3, SANTA_LOOP = 150e3, SANTA_SHOWN = 0.133, MAX_EXTRA = 15;
+const SANTA_DELAY = 6e3, SANTA_LOOP = 150e3, SANTA_SHOWN = 0.0933, MAX_EXTRA = 15;
 function sendSanta() {
     if (document.documentElement.dataset.theme !== 'christmas') return;
     const santa = document.querySelector('.d-santa:not(.extra)');

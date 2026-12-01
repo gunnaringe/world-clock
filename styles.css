@@ -278,29 +278,30 @@
 .decor > * { position: absolute; background: no-repeat center / contain; }
 
 /* A light string along the top edge; half the bulbs glow, then the others.
-   A tile is 5 × the height; bulbs sit at 1/8, 3/8, 5/8 and 7/8 of it. */
+   The glows are SVG tiles the same width as the string's (decor/lights-glow-*.svg),
+   so they stay on their bulbs across the screen, and twice as tall, so they
+   aren't cut off; they sit behind the bulbs and take their colours. */
 .d-lights {
     --lh: max(16px, 1.9vh);
     top: 0;
     left: 0;
     right: 0;
     height: var(--lh);
-    background: url(decor/lights.svg) repeat-x 0 0 / auto 100%;
+    background: url(decor/lights.svg) repeat-x 0 0 / calc(var(--lh) * 5) var(--lh);
     opacity: 0.95;
 }
 .d-lights::before, .d-lights::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background-image:
-        radial-gradient(circle at var(--a) 58%, rgba(255, 214, 110, 0.95), transparent calc(var(--lh) * 0.7)),
-        radial-gradient(circle at var(--b) 58%, rgba(255, 214, 110, 0.95), transparent calc(var(--lh) * 0.7));
-    background-size: calc(var(--lh) * 5) 100%;
-    background-repeat: repeat-x;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--lh) * 2);
+    z-index: -1;
+    background: url(decor/lights-glow-a.svg) repeat-x 0 0 / calc(var(--lh) * 5) calc(var(--lh) * 2);
     animation: twinkle 1.6s ease-in-out infinite alternate;
 }
-.d-lights::before { --a: 12.5%; --b: 62.5%; }
-.d-lights::after  { --a: 37.5%; --b: 87.5%; animation-delay: -1.6s; }
+.d-lights::after { background-image: url(decor/lights-glow-b.svg); animation-delay: -1.6s; }
 @keyframes twinkle { from { opacity: 0.1; } to { opacity: 1; } }
 
 /* Between the name and the buttons: the star over the stable, and trees on
@@ -380,7 +381,7 @@
 @keyframes wiggle { 0%, 84%, 100% { rotate: 0deg; } 87% { rotate: -4deg; } 90% { rotate: 3deg; } 93% { rotate: -2deg; } }
 
 /* Santa flies over the planner every two and a half minutes, in a gentle
-   arc: about 20 seconds in view, five reindeer galloping, Santa waving,
+   arc: about 14 seconds in view, five reindeer galloping, Santa waving,
    Rudolph's nose blinking. Before his first pass (and with reduced motion) he waits
    off-screen to the left. */
 .d-santa {
@@ -411,8 +412,8 @@
     100% { opacity: 0; translate: -50% calc(-50% + var(--fall)); scale: 1.3; }
 }
 /* Extra sleighs sent with the Santa button while he's already flying: one
-   pass (the first 20 s of `fly`), a little higher or lower (--dy), then gone. */
-.d-santa.extra { margin-top: var(--dy, 0); animation: fly-once 20s linear forwards; }
+   pass (the first 14 s of `fly`), a little higher or lower (--dy), then gone. */
+.d-santa.extra { margin-top: var(--dy, 0); animation: fly-once 14s linear forwards; }
 @keyframes fly-once {
     0% { translate: -105% 0; }
     25% { translate: calc(25vw - 77.5%) -3.5vh; }
@@ -422,10 +423,10 @@
 }
 @keyframes fly {
     0% { translate: -105% 0; }
-    3.3% { translate: calc(25vw - 77.5%) -3.5vh; }
-    6.65% { translate: calc(50vw - 50%) -5vh; }
-    10% { translate: calc(75vw - 22.5%) -3.5vh; }
-    13.3% { translate: calc(100vw + 5%) 0; }
+    2.33% { translate: calc(25vw - 77.5%) -3.5vh; }
+    4.67% { translate: calc(50vw - 50%) -5vh; }
+    7% { translate: calc(75vw - 22.5%) -3.5vh; }
+    9.33% { translate: calc(100vw + 5%) 0; }
     100% { translate: calc(100vw + 5%) 0; }
 }
 /* A faint warm halo so the sleigh and reindeer stand out on the dark sky. */
