@@ -921,6 +921,35 @@ function sendSanta() {
     santa.after(extra);
 }
 document.getElementById('santa').addEventListener('click', sendSanta);
+
+// Sparkle dust behind every sleigh in view (`.s-dust`, after javalin.io's):
+// one every 90 ms, dropped where the back of the sleigh is, into the front
+// decor layer, so it stays put while the sleigh flies on. Sized to the sleigh.
+(function sleighDust() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const layer = document.querySelector('.decor.front');
+    if (!layer) return;
+    setInterval(() => {
+        if (document.hidden || document.documentElement.dataset.theme !== 'christmas') return;
+        const box = layer.getBoundingClientRect();
+        for (const santa of document.querySelectorAll('.d-santa')) {
+            const r = santa.getBoundingClientRect();
+            if (r.right < 0 || r.left > innerWidth) continue;
+            const k = r.height / 90; // px per sleigh unit (the viewBox is 216 x 90)
+            const x = r.left + 32 * k, y = r.top + (60 + Math.sin(performance.now() / 200) * 2) * k;
+            if (x < 0 || x > innerWidth) continue;
+            // A star glyph is much bigger than a dot at the same size, so stars get smaller sizes.
+            const star = Math.random() < 0.25;
+            const dust = document.createElement('span');
+            dust.className = 's-dust';
+            dust.textContent = star ? '✦' : '·';
+            const size = (star ? 6 + Math.random() * 4 : 10 + Math.random() * 8) * k;
+            dust.style.cssText = `left:${x - box.left}px;top:${y - box.top}px;font-size:${size}px;--fall:${18 * k}px`;
+            layer.append(dust);
+            setTimeout(() => dust.remove(), 2600);
+        }
+    }, 90);
+})();
 addEventListener('keydown', (e) => {
     if ((e.key === 's' || e.key === 'S') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.('input, select, textarea')) sendSanta();
 });

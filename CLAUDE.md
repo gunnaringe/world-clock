@@ -39,7 +39,8 @@ headings only, never the times or table — SIL OFL, keep
   CSS animation `fly` (150 s loop); the top-bar Santa button (Christmas only,
   hidden with reduced motion) and the S key restart it via `sendSanta()` in
   `script.js`; while he's in view they add a one-pass copy instead
-  (`.d-santa.extra`, `fly-once`, at most 15). Only `index.html` has the `.decor` layers (back:
+  (`.d-santa.extra`, `fly-once`, at most 15). `sleighDust()` drops gold
+  `.s-dust` sparkles behind every sleigh in view, into the front layer. Only `index.html` has the `.decor` layers (back:
   behind everything; front: the elves), so settings gets the colours only.
   Animate with transform/opacity only (wall screens), and SVG parts inside a
   `transform="translate(...)"` group take `transform-origin` in that group's
