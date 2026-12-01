@@ -249,6 +249,12 @@
 [data-theme="christmas"] body:not(.settings-page) { position: relative; }
 [data-theme="christmas"] .decor.front { z-index: 5; }
 
+/* The Santa button: only in the Christmas theme, and not with reduced motion
+   (Santa stays away then). */
+.icon-btn.santa-btn { display: none; }
+[data-theme="christmas"] .icon-btn.santa-btn { display: inline-grid; }
+@media (prefers-reduced-motion: reduce) { [data-theme="christmas"] .icon-btn.santa-btn { display: none; } }
+
 /* Festive headings in a gold script; the times, dates and table keep the
    plain font. Script fonts read small, so they're scaled up. */
 [data-theme="christmas"] body:not(.settings-page) :is(.brand, .clock-name, .planner-head h2, .th-name) {

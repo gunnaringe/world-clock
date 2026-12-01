@@ -33,7 +33,9 @@ headings only, never the times or table — SIL OFL, keep
   in the drawings): the drawings that move (Santa, manger, elves, and
   a tree `<template>` that `script.js` copies into each `.d-tree`) are inline
   SVG in `index.html`, animated from `styles.css`; `decor/` holds the static
-  tiles (lights, snow, snowflakes). Only `index.html` has the `.decor` layers (back:
+  tiles (lights, snow, snowflakes). Santa flies by the CSS animation `fly` (150 s loop);
+  the top-bar Santa button (Christmas only, hidden with reduced motion) and
+  the S key restart it via `sendSanta()` in `script.js` unless he's in view. Only `index.html` has the `.decor` layers (back:
   behind everything; front: the elves), so settings gets the colours only.
   Animate with transform/opacity only (wall screens), and SVG parts inside a
   `transform="translate(...)"` group take `transform-origin` in that group's

@@ -896,3 +896,20 @@ addEventListener('hashchange', takeHash);
 // each spot so its lights, star and presents can move.
 const treeTpl = document.getElementById('tree-tpl');
 if (treeTpl) for (const el of document.querySelectorAll('.d-tree')) el.append(treeTpl.content.cloneNode(true));
+
+// The Santa button (Christmas theme only) sends him across right away, unless
+// he's already on his way; his next pass is then two and a half minutes later.
+// The flight is the CSS animation `fly` (150 s per loop, starting after 6 s).
+const SANTA_DELAY = 6e3, SANTA_LOOP = 150e3, SANTA_SHOWN = 0.133;
+function sendSanta() {
+    if (document.documentElement.dataset.theme !== 'christmas') return;
+    const fly = document.querySelector('.d-santa')?.getAnimations().find((a) => a.animationName === 'fly');
+    if (!fly) return; // reduced motion: no flight
+    const t = fly.currentTime - SANTA_DELAY;
+    if (t >= 0 && (t % SANTA_LOOP) / SANTA_LOOP < SANTA_SHOWN) return;
+    fly.currentTime = SANTA_DELAY;
+}
+document.getElementById('santa').addEventListener('click', sendSanta);
+addEventListener('keydown', (e) => {
+    if ((e.key === 's' || e.key === 'S') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.('input, select, textarea')) sendSanta();
+});
