@@ -97,6 +97,16 @@
                     <button type="button" role="radio" data-theme-choice="christmas" data-i18n="themeChristmas"></button>
                 </div>
             </div>
+            <div class="row santa-says-row" id="santa-says-row" hidden>
+                <label class="row-label" for="santa-says">
+                    <span data-i18n="santaSays"></span>
+                    <small data-i18n="santaSaysNote"></small>
+                </label>
+                <div class="santa-says-edit">
+                    <textarea id="santa-says" rows="5" wrap="off" spellcheck="false" autocomplete="off"></textarea>
+                    <button type="button" class="btn small ghost" id="santa-says-reset" data-i18n="santaSaysReset"></button>
+                </div>
+            </div>
             <div class="row">
                 <span class="row-label" data-i18n="timeFormat"></span>
                 <div class="segmented" role="radiogroup" data-i18n-aria="timeFormat">

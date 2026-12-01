@@ -1117,6 +1117,24 @@ body.idle .selbar { opacity: 0; }
     transition: border-color .15s, box-shadow .15s;
 }
 .search input::placeholder { color: var(--faint); }
+/* What Santa says (settings, Christmas theme only). */
+.santa-says-row { align-items: flex-start; }
+.santa-says-row[hidden] { display: none; }
+.santa-says-edit { display: grid; gap: 8px; justify-items: end; flex: 0 1 18rem; }
+.santa-says-edit textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card-strong);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    resize: vertical;
+}
+.santa-says-edit textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.santa-says-edit .btn:disabled { opacity: 0.45; cursor: default; }
 .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .search input::-webkit-search-cancel-button { display: none; }
 

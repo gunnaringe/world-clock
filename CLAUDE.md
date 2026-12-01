@@ -40,7 +40,8 @@ headings only, never the times or table — SIL OFL, keep
   hidden with reduced motion) and the S key restart it via `sendSanta()` in
   `script.js`; while he's in view they add a one-pass copy instead
   (`.d-santa.extra`, `fly-once`, at most 15). `sleighDust()` drops gold
-  `.s-dust` sparkles behind every sleigh in view, into the front layer. Only `index.html` has the `.decor` layers (back:
+  `.s-dust` sparkles behind every sleigh in view, into the front layer. `sayNext()` picks a new
+  line each time the speech bubble pops up and sizes the bubble to it. Only `index.html` has the `.decor` layers (back:
   behind everything; front: the elves), so settings gets the colours only.
   Animate with transform/opacity only (wall screens), and SVG parts inside a
   `transform="translate(...)"` group take `transform-origin` in that group's
@@ -66,7 +67,10 @@ Plain keys, compatible with the first version: `locations`
 `showLocal`, `showClocks`, `seconds`, `signage`, `dim` (JSON bools, defaults
 in `TOGGLES`), `protection` (`none`/`gentle`; the retired `flash` and the old
 `screenFlash: true` read as `gentle`), `theme` (`auto`/`light`/`dark`/`hacker`/`christmas`),
-`lang` (`auto`/`en`/`no`), `hours` (`DEFAULT_HOURS` shape). Every key must be listed in `SETTINGS_KEYS`
+`lang` (`auto`/`en`/`no`), `hours` (`DEFAULT_HOURS` shape), `santaSays` (what Santa
+says in the Christmas theme: JSON array of lines, absent = the defaults in the
+page's language, `santaSaysDefault` in `i18n.js`; a device key, shared as `s=` only
+with `t=christmas`). Every key must be listed in `SETTINGS_KEYS`
 (reset, share-link import and undo rely on it). Render user text with
 `textContent` — names (places and presets) can come from share links.
 

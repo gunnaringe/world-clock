@@ -259,8 +259,33 @@ function setProtection(v) {
 const THEMES = ['auto', 'light', 'dark', 'hacker', 'christmas'];
 function getTheme() { const v = localStorage.getItem('theme'); return THEMES.includes(v) ? v : 'auto'; }
 
+// What Santa says in the Christmas theme: `santaSays` holds the device's own
+// lines (JSON array); without it he uses the defaults in the page's language.
+// Lines are trimmed, empty ones dropped, at most SANTA_LINES of SANTA_LEN
+// characters. Saving the defaults (or nothing) removes the key, so the
+// defaults keep following the language.
+const SANTA_LINES = 10, SANTA_LEN = 30;
+const santaDefaults = () => t('santaSaysDefault').split('\n');
+function cleanSantaSays(list) {
+    return (Array.isArray(list) ? list : [])
+        .filter((x) => typeof x === 'string')
+        .map((x) => x.replace(/\s+/g, ' ').trim().slice(0, SANTA_LEN).trim())
+        .filter(Boolean)
+        .slice(0, SANTA_LINES);
+}
+function customSantaSays() {
+    const list = cleanSantaSays(readJSON('santaSays', null));
+    return list.length ? list : null;
+}
+function getSantaSays() { return customSantaSays() || santaDefaults(); }
+function setSantaSays(lines) {
+    const list = cleanSantaSays(lines);
+    if (!list.length || list.join('\n') === santaDefaults().join('\n')) localStorage.removeItem('santaSays');
+    else localStorage.setItem('santaSays', JSON.stringify(list));
+}
+
 const SETTINGS_KEYS = ['locations', 'hourFormat', 'screenFlash', 'protection', 'showLocal', 'showClocks',
-    'seconds', 'signage', 'dim', 'theme', 'lang', 'hours'];
+    'seconds', 'signage', 'dim', 'theme', 'lang', 'hours', 'santaSays'];
 // Also stored, and kept by a reset: presets, activePreset, presetBack (see Presets).
 function resetSettings() { for (const k of SETTINGS_KEYS) localStorage.removeItem(k); }
 
@@ -292,8 +317,12 @@ function resetSettings() { for (const k of SETTINGS_KEYS) localStorage.removeIte
 //                 sender sees, so the setup looks the same everywhere.
 //   a=Team+Asia   the name of the sender's preset; left out for the default
 //                 names. The recipient's preset gets it.
+//   s=Ho+ho+ho%21_God+jul%21
+//                 what Santa says (Christmas theme), `_`-separated lines
+//                 escaped like names. Written only with t=christmas and only
+//                 if the sender changed them from the defaults.
 //
-// The recipient opens a link as a preset (see openSetup): t=, l=, b= and the
+// The recipient opens a link as a preset (see openSetup): t=, l=, b=, s= and the
 // screen letters k and d of o= are the device's, applied only by a link that
 // turns signage on (setting up a wall screen).
 //
@@ -367,6 +396,8 @@ function encodeSetup() {
     const defaults = Object.keys(OPT_LETTERS).filter((c) => TOGGLES[OPT_LETTERS[c]]).join('');
     if (opts !== defaults) parts.push('o=' + opts);
     if (getTheme() !== 'auto') parts.push('t=' + getTheme());
+    const says = getTheme() === 'christmas' && customSantaSays();
+    if (says) parts.push('s=' + says.map(encName).join('_'));
     if (getProtection() !== 'none') parts.push('b=' + getProtection());
     parts.push('l=' + currentLang());
     const name = activePreset().name;
@@ -409,6 +440,9 @@ function decodeSetup(hash) {
             if (v === 'gentle' || v === 'flash') out.protection = 'gentle';
         } else if (k === 'l') {
             if (I18N[v]) out.lang = v;
+        } else if (k === 's') {
+            const says = cleanSantaSays(v.split('_').map(decName));
+            if (says.length) out.santaSays = JSON.stringify(says);
         }
     }
     return isSetup ? out : null; // not one of our links without p=

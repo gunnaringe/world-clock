@@ -919,8 +919,28 @@ function sendSanta() {
     extra.style.setProperty('--dy', `${Math.round(Math.random() * 30 - 18)}vh`);
     extra.addEventListener('animationend', (e) => { if (e.target === extra) extra.remove(); });
     santa.after(extra);
+    sayNext(extra);
 }
 document.getElementById('santa').addEventListener('click', sendSanta);
+
+// What Santa says: a new line each time his bubble pops up (the `say`
+// animation starts over while the bubble is hidden), not the same one twice
+// in a row, with the bubble sized to the text. The bubble's left edge and
+// tail stay put; it grows to the right.
+function sayNext(santa) {
+    const text = santa?.querySelector('.s-say text');
+    if (!text) return;
+    const list = getSantaSays();
+    let line = list[Math.floor(Math.random() * list.length)];
+    if (list.length > 1 && line === text.textContent) line = list[(list.indexOf(line) + 1) % list.length];
+    text.textContent = line;
+    const w = Math.max(54, Math.ceil(text.getComputedTextLength()) + 18);
+    text.setAttribute('x', 37 + w / 2);
+    santa.querySelector('.s-say path').setAttribute('d',
+        `M44-27h${w - 14}a7 7 0 0 1 7 7v4a7 7 0 0 1-7 7H50L36 3l7-12.6a7 7 0 0 1-6-6.4v-4a7 7 0 0 1 7-7Z`);
+}
+addEventListener('animationiteration', (e) => { if (e.animationName === 'say') sayNext(e.target.closest('.d-santa')); });
+document.fonts.ready.then(() => { for (const s of document.querySelectorAll('.d-santa')) sayNext(s); });
 
 // Sparkle dust behind every sleigh in view (`.s-dust`, after javalin.io's):
 // one every 90 ms, dropped at the back of the sleigh's runner, into the front
