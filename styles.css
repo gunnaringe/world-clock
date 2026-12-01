@@ -397,9 +397,27 @@
 /* A faint warm halo so the sleigh and reindeer stand out on the dark sky. */
 .d-santa svg { filter: drop-shadow(0 0 1.5px rgba(255, 226, 160, 0.7)) drop-shadow(0 0 10px rgba(255, 190, 100, 0.25)); }
 .s-ride { animation: ride 1.6s ease-in-out infinite alternate; }
-.s-legf, .s-legb { animation: gallop 0.5s ease-in-out infinite alternate; }
-.s-legb { animation-direction: alternate-reverse; }
-.s-legf.b, .s-legb.b { animation-delay: -0.25s; }
+/* The reindeer gallop like javalin.io's (posed after Muybridge's deer photos
+   and Google Santa Tracker's run cycle). Each leg is an upper and a lower
+   segment: the foreleg's joint only folds backward, the hind leg's only
+   forward. Key poses per stride (0 = straight down, positive = foot swung
+   back), linear in between; the far legs run a little ahead of the near
+   ones, so hooves land in gallop order, and the body bobs and pitches with
+   the stride. Rudolph runs slightly out of step with the other. */
+.s-leg, .s-low, .s-deer { animation: 0.6s linear infinite; }
+.s-leg.fore { animation-name: fore-up; }
+.s-leg.fore .s-low { animation-name: fore-low; }
+.s-leg.hind { animation-name: hind-up; }
+.s-leg.hind .s-low { animation-name: hind-low; }
+.s-leg:not(.far), .s-leg:not(.far) .s-low { animation-delay: -0.558s; }
+.s-deer { animation-name: deer-bob; }
+.rudolph, .rudolph .s-leg.far, .rudolph .s-leg.far .s-low { animation-delay: -0.18s; }
+.rudolph .s-leg:not(.far), .rudolph .s-leg:not(.far) .s-low { animation-delay: -0.138s; }
+@keyframes fore-up { 0% { rotate: 10deg; } 15% { rotate: -30deg; } 30% { rotate: -40deg; } 45% { rotate: -10deg; } 62% { rotate: 30deg; } 75% { rotate: 40deg; } 88% { rotate: 20deg; } 100% { rotate: 10deg; } }
+@keyframes fore-low { 0% { rotate: 100deg; } 15% { rotate: 40deg; } 30% { rotate: 5deg; } 45% { rotate: 0deg; } 62% { rotate: 0deg; } 75% { rotate: 45deg; } 88% { rotate: 100deg; } 100% { rotate: 100deg; } }
+@keyframes hind-up { 0% { rotate: -10deg; } 12% { rotate: -5deg; } 25% { rotate: 15deg; } 40% { rotate: 45deg; } 55% { rotate: 60deg; } 70% { rotate: 40deg; } 85% { rotate: 10deg; } 100% { rotate: -10deg; } }
+@keyframes hind-low { 0% { rotate: -45deg; } 12% { rotate: -25deg; } 25% { rotate: -20deg; } 40% { rotate: -10deg; } 55% { rotate: -15deg; } 70% { rotate: -70deg; } 85% { rotate: -75deg; } 100% { rotate: -45deg; } }
+@keyframes deer-bob { 0% { translate: 0 -1.8px; rotate: -1deg; } 20% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 0.6px; rotate: 2.5deg; } 75% { translate: 0 -0.9px; rotate: 1.25deg; } 80% { rotate: 0deg; } 90% { translate: 0 -2.1px; rotate: -0.5deg; } 100% { translate: 0 -1.8px; rotate: -1deg; } }
 .s-wave { animation: santa-wave 2.4s ease-in-out infinite; }
 .s-say { animation: say 5s ease-out infinite; }
 .s-say text { font-family: var(--font); }
@@ -411,7 +429,6 @@
 .s-sp:nth-of-type(3) { animation-delay: -0.6s; }
 .s-sp:nth-of-type(4) { animation-delay: -0.9s; }
 @keyframes ride { from { translate: 0 -2px; rotate: -1deg; } to { translate: 0 3px; rotate: 1.5deg; } }
-@keyframes gallop { from { rotate: -22deg; } to { rotate: 18deg; } }
 @keyframes santa-wave { 0%, 25%, 100% { rotate: 0deg; } 35%, 55%, 75% { rotate: -32deg; } 45%, 65% { rotate: 8deg; } }
 @keyframes nose { from { opacity: 0.2; } to { opacity: 1; } }
 @keyframes nose-glow { from { opacity: 0.15; scale: 0.75; } to { opacity: 1; scale: 1.2; } }
