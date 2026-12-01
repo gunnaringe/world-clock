@@ -931,6 +931,8 @@ function sayNext(santa) {
     const text = santa?.querySelector('.s-say text');
     if (!text) return;
     const list = getSantaSays();
+    text.parentNode.style.display = list.length ? '' : 'none'; // nothing to say: no bubble
+    if (!list.length) return;
     let line = list[Math.floor(Math.random() * list.length)];
     if (list.length > 1 && line === text.textContent) line = list[(list.indexOf(line) + 1) % list.length];
     text.textContent = line;

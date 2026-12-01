@@ -376,7 +376,8 @@ const renderTheme = segmented('theme-choice', getTheme, (v) => {
     renderSantaSays();
 });
 
-// What Santa says: only shown in the Christmas theme. Saved as you type; the
+// What Santa says: only shown in the Christmas theme; empty = he says nothing.
+// Saved as you type; the
 // box isn't rewritten while you're in it, so trimming doesn't fight typing.
 const santaRow = document.getElementById('santa-says-row');
 const santaBox = document.getElementById('santa-says');
@@ -384,11 +385,11 @@ const santaReset = document.getElementById('santa-says-reset');
 function renderSantaSays() {
     santaRow.hidden = getTheme() !== 'christmas';
     if (document.activeElement !== santaBox) santaBox.value = getSantaSays().join('\n');
-    santaReset.disabled = !customSantaSays();
+    santaReset.disabled = customSantaSays() === null;
 }
 santaBox.addEventListener('input', () => {
     setSantaSays(santaBox.value.split('\n'));
-    santaReset.disabled = !customSantaSays();
+    santaReset.disabled = customSantaSays() === null;
 });
 santaBox.addEventListener('change', renderSantaSays);
 santaReset.addEventListener('click', () => {

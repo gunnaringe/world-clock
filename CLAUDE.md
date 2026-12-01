@@ -68,7 +68,7 @@ Plain keys, compatible with the first version: `locations`
 in `TOGGLES`), `protection` (`none`/`gentle`; the retired `flash` and the old
 `screenFlash: true` read as `gentle`), `theme` (`auto`/`light`/`dark`/`hacker`/`christmas`),
 `lang` (`auto`/`en`/`no`), `hours` (`DEFAULT_HOURS` shape), `santaSays` (what Santa
-says in the Christmas theme: JSON array of lines, absent = the defaults in the
+says in the Christmas theme: JSON array of lines, `[]` = nothing, absent = the defaults in the
 page's language, `santaSaysDefault` in `i18n.js`; a device key, shared as `s=` only
 with `t=christmas`). Every key must be listed in `SETTINGS_KEYS`
 (reset, share-link import and undo rely on it). Render user text with
