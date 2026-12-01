@@ -790,7 +790,7 @@ function renderPresets() {
 // (loaded offline), reload anyway to get off the cached copy.
 
 const APP_FILES = ['./', 'styles.css', 'i18n.js', 'common.js', 'theme.js', 'script.js',
-    'decor/lights.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg'];
+    'decor/lights.svg', 'decor/lights-glow-a.svg', 'decor/lights-glow-b.svg', 'decor/snow-edge.svg', 'decor/snowbank.svg'];
 let baseline;
 let nextCheck = nextFourAm(new Date());
 
@@ -896,3 +896,161 @@ addEventListener('hashchange', takeHash);
 // each spot so its lights, star and presents can move.
 const treeTpl = document.getElementById('tree-tpl');
 if (treeTpl) for (const el of document.querySelectorAll('.d-tree')) el.append(treeTpl.content.cloneNode(true));
+
+// The Santa button (Christmas theme only) sends him across right away; his
+// next pass is then two and a half minutes later. The flight is the CSS
+// animation `fly` (150 s per loop, starting after 6 s). If he's already on his
+// way, another sleigh follows a little higher or lower (a copy that flies once,
+// `.d-santa.extra`), at most MAX_EXTRA at a time.
+const SANTA_DELAY = 6e3, SANTA_LOOP = 150e3, SANTA_SHOWN = 0.0933, MAX_EXTRA = 15;
+function sendSanta() {
+    if (document.documentElement.dataset.theme !== 'christmas') return;
+    const santa = document.querySelector('.d-santa:not(.extra)');
+    const fly = santa?.getAnimations().find((a) => a.animationName === 'fly');
+    if (!fly) return; // reduced motion: no flight
+    const t = fly.currentTime - SANTA_DELAY;
+    if (!(t >= 0 && (t % SANTA_LOOP) / SANTA_LOOP < SANTA_SHOWN)) {
+        fly.currentTime = SANTA_DELAY;
+        return;
+    }
+    if (document.querySelectorAll('.d-santa.extra').length >= MAX_EXTRA) return;
+    const extra = santa.cloneNode(true);
+    extra.classList.add('extra');
+    extra.style.setProperty('--dy', `${Math.round(Math.random() * 30 - 18)}vh`);
+    extra.addEventListener('animationend', (e) => { if (e.target === extra) extra.remove(); });
+    santa.after(extra);
+    sayNext(extra);
+}
+document.getElementById('santa').addEventListener('click', sendSanta);
+
+// What Santa says: a new line each time his bubble pops up (the `say`
+// animation starts over while the bubble is hidden), not the same one twice
+// in a row, with the bubble sized to the text. The bubble's left edge and
+// tail stay put; it grows to the right.
+function sayNext(santa) {
+    const text = santa?.querySelector('.s-say text');
+    if (!text) return;
+    const list = getSantaSays();
+    text.parentNode.style.display = list.length ? '' : 'none'; // nothing to say: no bubble
+    if (!list.length) return;
+    let line = list[Math.floor(Math.random() * list.length)];
+    if (list.length > 1 && line === text.textContent) line = list[(list.indexOf(line) + 1) % list.length];
+    text.textContent = line;
+    const w = Math.max(54, Math.ceil(text.getComputedTextLength()) + 18);
+    text.setAttribute('x', 37 + w / 2);
+    santa.querySelector('.s-say path').setAttribute('d',
+        `M44-27h${w - 14}a7 7 0 0 1 7 7v4a7 7 0 0 1-7 7H50L36 3l7-12.6a7 7 0 0 1-6-6.4v-4a7 7 0 0 1 7-7Z`);
+}
+addEventListener('animationiteration', (e) => { if (e.animationName === 'say') sayNext(e.target.closest('.d-santa')); });
+document.fonts.ready.then(() => { for (const s of document.querySelectorAll('.d-santa')) sayNext(s); });
+
+// Sparkle dust behind every sleigh in view (`.s-dust`, after javalin.io's):
+// one every 90 ms, dropped at the back of the sleigh's runner, into the front
+// decor layer, so it stays put while the sleigh flies on. Sized to the sleigh.
+(function sleighDust() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const layer = document.querySelector('.decor.front');
+    if (!layer) return;
+    setInterval(() => {
+        if (document.hidden || document.documentElement.dataset.theme !== 'christmas') return;
+        const box = layer.getBoundingClientRect();
+        for (const santa of document.querySelectorAll('.d-santa')) {
+            const r = santa.getBoundingClientRect();
+            if (r.right < 0 || r.left > innerWidth) continue;
+            const k = r.height / 90; // px per sleigh unit (the viewBox is 216 x 90)
+            const x = r.left + 33 * k, y = r.top + (79 + Math.sin(performance.now() / 200)) * k; // the runner's back end
+            if (x < 0 || x > innerWidth) continue;
+            // A star glyph is much bigger than a dot at the same size, so stars get smaller sizes.
+            const star = Math.random() < 0.25;
+            const dust = document.createElement('span');
+            dust.className = 's-dust';
+            dust.textContent = star ? '✦' : '·';
+            const size = (star ? 6 + Math.random() * 4 : 10 + Math.random() * 8) * k;
+            dust.style.cssText = `left:${x - box.left}px;top:${y - box.top}px;font-size:${size}px;--fall:${18 * k}px`;
+            layer.append(dust);
+            setTimeout(() => dust.remove(), 1700);
+        }
+    }, 90);
+})();
+addEventListener('keydown', (e) => {
+    if ((e.key === 's' || e.key === 'S') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.('input, select, textarea')) sendSanta();
+});
+
+// Christmas theme: snow, after javalin.io's. Slowly spinning six-armed
+// crystals sway as they fall, drawn on one canvas behind everything at about
+// 30 frames a second. Nothing runs in other themes or with reduced motion.
+(function snowfall() {
+    const canvas = document.querySelector('.snowfall');
+    if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0, scale = 1, flakes = [];
+
+    function newFlake(y) {
+        const r = (3 + Math.random() * 5) * scale; // arm length
+        return {
+            x: Math.random() * width, y, r,
+            speed: (10 + r / scale * 5) * scale, sway: 0.4 + Math.random(), phase: Math.random() * 6.28,
+            angle: Math.random() * Math.PI / 3, spin: (Math.random() - 0.5) * 0.9,
+            alpha: 0.5 + Math.random() * 0.45,
+        };
+    }
+    function resize() {
+        const dpr = devicePixelRatio || 1;
+        width = innerWidth;
+        height = innerHeight;
+        scale = Math.max(1, height / 1080); // big wall screens get bigger flakes
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(80, width * height / 15000 / scale / scale));
+        flakes = Array.from({ length: count }, () => newFlake(Math.random() * height));
+    }
+    // Six arms; arms longer than ~4.5 px also get a pair of side branches.
+    function drawCrystal(f) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.angle);
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -f.r);
+            if (f.r > 4.5 * scale) {
+                const by = -f.r * 0.6, bl = f.r * 0.35;
+                ctx.moveTo(0, by);
+                ctx.lineTo(-bl * 0.8, by - bl * 0.6);
+                ctx.moveTo(0, by);
+                ctx.lineTo(bl * 0.8, by - bl * 0.6);
+            }
+        }
+        ctx.stroke();
+        ctx.restore();
+    }
+    function draw(t, dt) {
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = '#fff';
+        ctx.lineCap = 'round';
+        for (const f of flakes) {
+            f.y += f.speed * dt;
+            f.x += Math.sin(t * f.sway + f.phase) * 14 * scale * dt;
+            f.angle += f.spin * dt;
+            if (f.y - f.r > height) Object.assign(f, newFlake(-f.r));
+            ctx.globalAlpha = f.alpha;
+            ctx.lineWidth = (f.r > 4.5 * scale ? 1.3 : 1) * scale;
+            drawCrystal(f);
+        }
+    }
+
+    let last = 0, sized = false;
+    addEventListener('resize', () => { sized = false; });
+    function tick(now) {
+        requestAnimationFrame(tick);
+        if (now - last < 33) return;
+        const dt = last ? Math.min(now - last, 100) / 1000 : 0;
+        last = now;
+        if (document.documentElement.dataset.theme !== 'christmas') return;
+        if (!sized) { resize(); sized = true; }
+        draw(now / 1000, dt);
+    }
+    requestAnimationFrame(tick);
+})();
